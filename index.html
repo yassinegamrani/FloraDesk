@@ -1,11 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <div>
+        <i class="fa-brands fa-pagelines"
+          >&nbsp;<span
+            ><h2>Flora<span>Desk</span></h2></span
+          ></i
+        >
+      </div>
+    </header>
+    <main>
+      <section id="dashbordSection">
+        <h1>Bonjour, équipe FloraDesk</h1>
+        <p>Voici un aperçu de votre pépinière aujourd’hui.</p>
+        <article>
+          <div>
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <div>
+            <p>Références</p>
+            <h4>5</h4>
+          </div>
+        </article>
+        <article>
+          <div>
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div>
+            <p>Quantité totale</p>
+            <h4>56 unit</h4>
+          </div>
+        </article>
+        <article>
+          <div>
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <p>Valeur du stock</p>
+            <h4>57470</h4>
+          </div>
+        </article>
+      </section>
+
+      <section id="metioSection">
+        <div>
+          <div>
+            <i class="fa-solid fa-cloud"></i>
+            <div>
+              <p>Conditions du jour</p>
+              <h3>Météo de la pépinière</h3>
+            </div>
+          </div>
+          <div>
+            <select>
+              <option value="">rabat</option>
+              <option value="">marakech</option>
+              <option value="">tenger</option>
+              <option value="">Béni Méllal</option>
+              <option value="">agadir</option>
+              <option value="">casablanca</option>
+              <option value="">Tinghir</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div>
+            <div>
+              <i class="fa-solid fa-wind"></i>
+            </div>
+            <div>
+              <p>Vent</p>
+              <h4>57 KM/h</h4>
+            </div>
+          </div>
+          <div>
+            <div>
+              <i class="fa-solid fa-cloud-rain"></i>
+            </div>
+            <div>
+              <p>Précipitations</p>
+              <h4>0 mm</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="searchSection">
+        <input type="text" placeholder="Rechercher par nom" />
+        <div>
+          <label for="category-select" class="select-label">CATÉGORIE</label>
+          <select>
+            <option value="">tout</option>
+            <option value="">categorie 1</option>
+            <option value="">categorie 2</option>
+            <option value="">categorie 3</option>
+            <option value="">categorie 4</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort-select" class="select-label">TRIER PAR</label>
+          <select>
+            <option value="">Nom A-Z</option>
+            <option value="">Nom Z-A</option>
+            <option value="">Prix croissant</option>
+            <option value="">Prix décroissant</option>
+            <option value="">categorie 4</option>
+          </select>
+        </div>
+
+
+        <article>
+          <img src="" alt="" />
+          <div>
+            <div>
+              <div>
+                <h2>Menthe Verte</h2>
+                <p>Mentha spicata</p>
+              </div>
+              <span>Aromatique</span>
+            </div>
+
+            <dl>
+              <div>
+                <dt>Exposition</dt>
+                <dd>Mi-ombre</dd>
+              </div>
+              <div>
+                <dt>Arrosage</dt>
+                <dd>Fréquent</dd>
+              </div>
+              <div>
+                <dt>Quantité</dt>
+                <dd>46 unités</dd>
+              </div>
+              <div>
+                <dt>Prix unitaire</dt>
+                <dd>15 DH</dd>
+              </div>
+            </dl>
+
+            <div>
+              <button type="button">Modifier</button>
+              <button type="button">Suprimer</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
 </html>
