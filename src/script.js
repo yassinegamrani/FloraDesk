@@ -77,3 +77,40 @@ async function displayProduct() {
 displayProduct()
 
 
+async function displayDashbord() {
+  const productLength = document.getElementById('productLength')
+  let prixTotal = 0
+  const data = await getProduct(urlpRroduct)
+  data.forEach((product)=>{
+    prixTotal+=product.price
+  })
+  productLength.textContent=`${data.length} Unit`
+  productTotale.textContent = `${prixTotal * data.length} DH`
+  displayReferance(data)
+}
+displayDashbord()
+
+
+
+function displayReferance(data){
+  const categorieLength = document.getElementById('categorieLength')
+  const productTotale = document.getElementById('productTotale')
+
+  let categoriesPicked = []
+  const onePerCategory  = data.filter(item=>{
+    if(!categoriesPicked.includes(item.category)){
+      categoriesPicked.push(item.category)
+      return true
+    }return false
+  })
+  categorieLength.textContent=`${categoriesPicked.length} de categories`
+  console.log(onePerCategory)
+  let prixTotal = 0
+
+
+  data.forEach((product)=>{
+    prixTotal+=product.quantity*product.price
+  })
+
+  productTotale.textContent=`${prixTotal} DH`
+}
