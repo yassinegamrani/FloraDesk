@@ -20,3 +20,60 @@ ajoutPlant.addEventListener('click', function(){
 })
 
 
+async function displayProduct() {
+  const productContainer = document.getElementById('productContainer')
+  
+  productContainer.innerHTML =''
+  
+  const data = await getProduct(urlpRroduct)
+  data.forEach((product)=>{
+    
+    productContainer.innerHTML+=`<article class=" border-2 border-black rounded-[12px] ">
+            <img src="${product.image}" alt="${product.name}" class="w-[100%] h-[230px] rounded-[12px]" />
+            <div>
+              <div class="flex justify-between">
+                <div>
+                  <h2>${product.name}</h2>
+                  <p>${product.scientificName}</p>
+                </div>
+                <span>${product.category}</span>
+              </div>
+  
+              <dl>
+                <div class="flex justify-around">
+                  <div>
+                    <dt>Exposition</dt>
+                    <dd>${product.exposition}</dd>
+                  </div>
+                  <div>
+                    <dt>Arrosage</dt>
+                    <dd>${product.watering}</dd>
+                  </div>
+                </div>
+                <br>
+                <div class="flex justify-around">
+                  <div >
+                    <dt>Quantité</dt>
+                    <dd>${product.quantity}</dd>
+                  </div>
+                  <div>
+                    <dt>Prix unitaire</dt>
+                    <dd>${product.price}</dd>
+                  </div>
+                </div>
+              </dl>
+              <br>
+              <div class="flex justify-around ">
+                <button type="button" class="bg-orange-500 border-2">Modifier</button>
+                <button type="button" class="bg-red-500 border-2">Suprimer</button>
+              </div>
+            </div>
+          </article>`
+  })
+  
+  
+
+}
+displayProduct()
+
+
