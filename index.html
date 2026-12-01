@@ -22,7 +22,7 @@
         <a href="#">03 Aperçu</a>
       </nav>
 
-      <button class="bg-orange-900 text-white px-5 py-3 rounded-full">
+      <button id="ajoutPlant" class="bg-orange-900 text-white px-5 py-3 rounded-full">
         + Ajouter une plante
       </button>
     </header>
@@ -39,7 +39,7 @@
           </div>
           <div>
             <p class=" mt-3 font-bold">Références</p>
-            <h4 class="text-2xl">5</h4>
+            <h4 id="categorieLength" class="text-2xl">0</h4>
           </div>
         </article>
         <article class="bg-white p-6 rounded-xl flex gap-5">
@@ -48,7 +48,7 @@
           </div>
           <div>
             <p class=" mt-3 font-bold">Quantité totale</p>
-            <h4 class="text-2xl">56 unit</h4>
+            <h4 id="productLength" class="text-2xl">0 unit</h4>
           </div>
         </article>
         <article class="bg-white p-6 rounded-xl flex gap-5">
@@ -57,7 +57,7 @@
           </div>
           <div>
             <p class=" mt-3 font-bold">Valeur du stock</p>
-            <h4 class="text-2xl">57470 DH</h4>
+            <h4 id="productTotale" class="text-2xl">0 DH</h4>
           </div>
         </article>
       </section>
@@ -110,14 +110,14 @@
       <br>
       <br>
       <section id="searchSection" >
-        <div class="flex justify-around bg-gray-400 p-10">
-          <div>
-            <label for="search"><i class="fa-solid fa-magnifying-glass"></i></label>
-            <input type="search" placeholder="Recherch par Nom" aria-label="Search">
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-around bg-white p-10 rounded-[12px]">
+          <div class="flex flex-col">
+            <label for="search" >Search Par Name :</label>
+            <input type="search" placeholder="Recherch par Nom" aria-label="Search" class=" border-2 border-black " >
           </div>
-          <div>
-            <label for="category-select" class="select-label">CATÉGORIE</label>
-            <select>
+          <div class="flex flex-col">
+            <label  >CATÉGORIE :</label>
+            <select class="border-2 border-black ">
               <option value="">tout</option>
               <option value="">categorie 1</option>
               <option value="">categorie 2</option>
@@ -125,22 +125,59 @@
               <option value="">categorie 4</option>
             </select>
           </div>
-          <div>
-            <label for="sort-select" class="select-label">TRIER PAR</label>
-            <select>
+          <div class="flex flex-col">
+            <label  >TRIER PAR :</label>
+            <select class="border-2 border-black">
               <option value="">Nom A-Z</option>
               <option value="">Nom Z-A</option>
               <option value="">Prix croissant</option>
               <option value="">Prix décroissant</option>
-              <option value="">categorie 4</option>
+              
             </select>
           </div>
+          
         </div>
         <br>
+        <dialog id="myDialog" class="backdrop:backdrop-blur-sm backdrop:bg-black/50 w-[60%] rounded-[12px]">
+          <form class="flex flex-col w-[100%] pl-[2%]">
+            <div class="flex gap-[70%]">
+              <h2 class="font-bold underline  text-3xl text-green-700">ajouter un produit</h2>
+              <button  value="exit" class="border-2 p-4 mt-3 bg-green-700 rounded-[12px]" >Sortire</button>
+            </div>
+            <br>
+            <label for="Image" class="font-bold">Image</label>
+            <input id="ImageInput" name="Image" type="link" placeholder="Link De Image" class="border-2 border-black h-[50px] rounded-[12px] " />
+
+            <label for="name" class="font-bold">Name</label>
+            <input id="nameInput" name="name" type="text" placeholder="Name De Produit" class="border-2 border-black h-[50px] rounded-[12px]" />
+
+            <label for="scientificName" class="font-bold">Scientific Name</label>
+            <input id="scientificNameInput" name="scientificName" type="text" placeholder="scientific Name" class="border-2 border-black h-[50px] rounded-[12px]" />
+
+            <label for="categorie" class="font-bold">Categorie</label>
+            <input id="categorieInput" name="categorie" type="text" placeholder="Categorie" class="border-2 border-black h-[50px] rounded-[12px]" />
+            
+            <label for="exposition" class="font-bold">Exposition</label>
+            <input id="expositionInput" name="exposition" type="text" placeholder="exposition" class="border-2 border-black h-[50px] rounded-[12px]" />
+            
+            <label for="watering" class="font-bold">Watering</label>
+            <input id="wateringInput" name="name" type="text" placeholder="Name De Produit" class="border-2 border-black h-[50px] rounded-[12px]" />
+            
+            <label for="quantite" class="font-bold">Quantite</label>
+            <input id="quantiteInput" name="quantite" type="number" placeholder="quantite" class="border-2 border-black h-[50px] rounded-[12px]" />
+            
+            <label for="price" class="font-bold">Price</label>
+            <input id="priceInput" name="price" type="number" placeholder="price" class="border-2 border-black h-[50px] rounded-[12px]" />
+            <br>            
+            <div class="ml-[70%] flex gap-5 mb-[10px]">
+              <button  value="click" class="border-2 p-6 w-[100%]  bg-green-700 rounded-[12px]">Send</button>
+            </div>
+          </form>
+        </dialog>
         <section id="productContainer" class="grid grid-cols-3 gap-4">
 
-          <article class=" border-2 border-black">
-            <img src="https://static.vecteezy.com/system/resources/thumbnails/069/715/156/small/lush-green-tree-serene-landscape-image-2023-photo.jpg" alt="" class="w-3/10 h-auto" />
+          <!-- <article class=" border-2 border-black rounded-[12px]">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/069/715/156/small/lush-green-tree-serene-landscape-image-2023-photo.jpg" alt="" class="w-3/10 h-auto rounded-[12px]" />
             <div>
               <div class="flex justify-between">
                 <div>
@@ -303,9 +340,10 @@
                 <button type="button" class="bg-red-500">Suprimer</button>
               </div>
             </div>
-          </article>
+          </article> -->
         </section>
       </section>
     </main>
+    <script src="src/script.js"></script>
   </body>
 </html>
