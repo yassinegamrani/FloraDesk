@@ -10,6 +10,15 @@ async function getProduct() {
     return "error dans fetchi data",error
   }
 } 
+async function initApp() {
+  await getProduct();
+
+  displayProduct(plants);
+
+  displayDashbord();
+
+  getInputsData();
+}
 
 
 initApp();
