@@ -27,15 +27,22 @@ async function getProduct() {
     return "error dans fetchi data",error
   }
 } 
+
+
+
 async function initApp() {
   await getProduct();
 
   displayProduct(plants);
 
   displayDashbord();
+  
+  filtragePlants()
 
   getInputsData();
+
   suprimeModifyPlants()
+  
 }
 
 
@@ -62,7 +69,6 @@ closeDialogModifier.addEventListener('click',function(){
 const productContainer = document.getElementById('productContainer')
 async function displayProduct(datas) {
   
-  console.log(datas);
   
   
   productContainer.innerHTML =''
@@ -144,7 +150,11 @@ async function getInputsData(){
   sentReservationBtn.addEventListener('click', function(event){
     event.preventDefault()
     const formData = new FormData(formReservation);
+    console.log(formData);
+    
     const obj = Object.fromEntries(formData.entries());
+    console.log(obj);
+    
     let idOfObjet = `plt-${Date.now()}`
     obj.id=idOfObjet
     console.log(obj);
@@ -241,9 +251,131 @@ async function suprimeModifyPlants() {
 }      
 
 
+function categoriesPlants(){
+  let plantsCategories = []
+  for (let i = 0;i<plants.length-1;i++){
+    if(!plantsCategories.includes(plants[i].category)){
+      plantsCategories.push(plants[i].category)
+
+    }
+    
+  }
+  return plantsCategories
+}
+
+
+async function filtragePlants(){
+  
+  let categories = categoriesPlants()
+  categories.forEach((categorie)=>{
+    categorieOptions.innerHTML+=`<option id="OptionSelected" value="${categorie}">${categorie}</option>`
+  })
+
+
+  categorieOptions.addEventListener('change',function(event){
+    console.log(event.target.value);
+    let optionSelect = event.target.value
+    let plantsFiltredCategorie = []
+    plants.forEach((plant)=>{
+      if(plant.category == optionSelect){
+        plantsFiltredCategorie.push(plant)
+      }
+    })
+    displayProduct(plantsFiltredCategorie)
+    
+
+  })
+
+  serchInput.addEventListener('input',function(){
+    let inputFilter = serchInput.value.toLowerCase()
+    console.log(inputFilter);
+    
+    let serchResult = []
+    plants.forEach((plant)=>{
+      if(plant.name.includes(inputFilter))
+        serchResult.push(plant)
+    })
+    displayProduct(serchResult)
+  })
+
+  sortPlants.addEventListener('change',function(event){
+    console.log(event.target.value);
+    sortByAtoZ(event)
+
+    sortByZtoA(event)
+    
+    sortByCroissant(event)
+
+    sortByDecroissant(event)
+      
+  })
+    
   
 
-        
+}
+
+function sortByAtoZ(event){
+  if(event.target.value == "Nom A-Z"){
+      let sort;
+      for(let i =0;i<plants.length;i++){
+        for(let j =0;j<plants.length;j++){
+          if(plants[i].name < plants[j].name){
+            sort = plants[i]
+            plants[i] = plants[j]
+            plants[j] = sort
+          }
+        }
+      }
+    }
+    displayProduct(plants)
+}
+
+function sortByZtoA(event){
+  if(event.target.value == "Nom Z-A"){
+      let sort;
+      for(let i =0;i<plants.length;i++){
+        for(let j =0;j<plants.length;j++){
+          if(plants[i].name > plants[j].name){
+            sort = plants[i]
+            plants[i] = plants[j]
+            plants[j] = sort
+          }
+        }
+      }
+  }
+  displayProduct(plants)
+}
+function sortByCroissant(event){
+  if(event.target.value == "Prix croissant"){
+      let sort;
+      for(let i =0;i<plants.length;i++){
+        for(let j =0;j<plants.length;j++){
+          if(plants[i].price < plants[j].price){
+            sort = plants[i]
+            plants[i] = plants[j]
+            plants[j] = sort
+          }
+        }
+      }
+    }
+  displayProduct(plants)
+}
+function sortByDecroissant(event){
+  if(event.target.value == "Prix décroissant"){
+     let sort;
+     for(let i =0;i<plants.length;i++){
+       for(let j =0;j<plants.length;j++){
+         if(plants[i].price > plants[j].price){
+           sort = plants[i]
+           plants[i] = plants[j]
+           plants[j] = sort
+         }
+       }
+     }
+   }
+  displayProduct(plants)     
+
+}
         
  
 
