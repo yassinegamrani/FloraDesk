@@ -1,5 +1,22 @@
 let urlpRroduct = 'data/plants.json'
 let plants = [];
+
+const plantContainer = document.getElementById('plantContainer')
+const ImageInput = document.getElementById('ImageInput');
+const nameInput = document.getElementById('nameInput');
+const scientificNameInput = document.getElementById('scientificNameInput');
+const categorieInput = document.getElementById('categorieInput');
+const expositionInput = document.getElementById('expositionInput');
+const wateringInput = document.getElementById('wateringInput');
+const quantiteInput = document.getElementById('quantiteInput');
+const priceInput = document.getElementById('priceInput');
+
+const labelImage =document.getElementById('labelImage')
+const labelScientificName = document.getElementById('labelScientificName')
+const labelCategorie = document.getElementById('labelCategorie')
+const labelExposition = document.getElementById('labelExposition')
+const labelWatering = document.getElementById('labelWatering')
+
 async function getProduct() {
   try{
     let response = await fetch(urlpRroduct)
@@ -18,6 +35,7 @@ async function initApp() {
   displayDashbord();
 
   getInputsData();
+  suprimeModifyPlants()
 }
 
 
@@ -34,7 +52,11 @@ sortireDialog.addEventListener('click', function(event){
   dialog.close()
   event.preventDefault()
 })
-
+const closeDialogModifier = document.getElementById('closeDialogModifier')
+const dialogModifier= document.getElementById('dialogModifier')
+closeDialogModifier.addEventListener('click',function(){
+  dialogModifier.showModal()
+})
 
 
 const productContainer = document.getElementById('productContainer')
@@ -84,8 +106,8 @@ async function displayProduct(datas) {
               </dl>
               <br>
               <div class="flex justify-around ">
-                <button type="button" class="bg-lime-400/10 text-lime-300 border border-lime-400 rounded-lg px-4 py-2">Modifier</button>
-                <button type="button" class="bg-rose-500/10 text-rose-400 border border-rose-500 rounded-lg px-4 py-2">Suprimer</button>
+                <button id="modierPlant" type="button" data-id="${product.id}"  class="modierPlant bg-lime-400/10 text-lime-300 border border-lime-400 rounded-lg px-4 py-2">Modifier</button>
+                <button id="suprimerPlant" data-id="${product.id}" type="button" class="suprimerPlant bg-rose-500/10 text-rose-400 border border-rose-500 rounded-lg px-4 py-2">Suprimer</button>
               </div>
               <br>
             </div>
@@ -95,11 +117,11 @@ async function displayProduct(datas) {
   
 
 }
-displayProduct(plants)
+
 
 
 async function displayDashbord() {
-  const productLength = document.getElementById('productLength')
+  const quantityPlants = document.getElementById('quantityPlants')
   const productTotale = document.getElementById('productTotale')
   const categorieLength = document.getElementById('categorieLength')
   let prixTotal = 0
@@ -109,60 +131,18 @@ async function displayDashbord() {
     prixTotal+=Number(product.quantity)*Number(product.price)
     quantityTotal+=Number(product.quantity)
   })
-  productLength.textContent=`${quantityTotal} Unit`
+  quantityPlants.textContent=`${quantityTotal} Unit`
   productTotale.textContent=`${prixTotal.toFixed(2)} DH`
   categorieLength.textContent=`${plants.length} de categories`
 }
 
 
 
-// async function reservationPlant() {
-//   const data = await getProduct()
-//   const formReservation = document.getElementById('formReservation')
-//   const inputs = formReservation.querySelectorAll('input')
-//   const sentReservationBtn = document.getElementById('sentReservationBtn')
-  
-//   sentReservationBtn.addEventListener('click',function(event){
-//     event.preventDefault()
-//     for(let i = 0 ; i<inputs.length;i++){
-
-
-//       // let inputTrimed = input.value.trim()
-//       if(inputs[i].value.trim()==''){
-//         dialog.close();
-//         Swal.fire({
-//           icon: "error",
-//           title: "Oops...",
-//           text: "il y a des champs vide dans la reservation",
-//           theme: 'dark'
-//         })
-//         return
-//       }else{
-//         // creerReservaion(inputs,data)
-//         dialog.close();
-//         Swal.fire({
-          
-//           icon: "success",
-//           title: "Your work has been saved",
-//           showConfirmButton: false,
-//           timer: 1500,
-//           theme: 'dark'
-//         });
-//       }
-
-//     }
-      
-//   })
-// }
-
-// reservationPlant() 
-
 async function getInputsData(){
   const formReservation = document.getElementById('formReservation');
   const sentReservationBtn = document.getElementById('sentReservationBtn')
   sentReservationBtn.addEventListener('click', function(event){
     event.preventDefault()
-    // const data = plants
     const formData = new FormData(formReservation);
     const obj = Object.fromEntries(formData.entries());
     let idOfObjet = `plt-${Date.now()}`
@@ -172,6 +152,7 @@ async function getInputsData(){
       plants.push(obj);
       console.log(plants);
       
+      displayDashbord()
       displayProduct(plants)
       formReservation.reset()
           dialog.close();
@@ -196,3 +177,79 @@ async function getInputsData(){
   })
   
 }
+
+
+async function suprimeModifyPlants() {
+  const suprimerPlant = document.getElementById('suprimerPlant')
+  // const plantContainer = document.getElementById('plantContainer')
+  productContainer.addEventListener('click',function(event){
+    if (event.target.classList.contains('suprimerPlant')){
+      console.log(event.target.dataset.id);
+      let id = event.target.dataset.id
+      let index = plants.findIndex(d=>d.id == id)
+
+      console.log(index);
+      plants.splice(index,1)
+      displayProduct(plants)
+      displayDashbord()
+      
+    }
+
+    const dialogModifier = document.getElementById('dialogModifier')
+    if (event.target.classList.contains('modierPlant')){
+      dialogModifier.showModal()
+      closeDialogModifier.addEventListener('click',function(){
+        dialogModifier.close()  
+        let inputs = formModify.querySelectorAll('input');
+        inputs.forEach(input=> input.value="")
+        dialogModifier.close()     
+      })
+      console.log(event.target.dataset.id);
+      let id = event.target.dataset.id
+
+      const plantModier = plants.find(plant=>plant.id == id)
+      console.log(plantModier)
+
+      nameModified.value = plantModier.name
+      quantityModify.value = Number(plantModier.quantity)
+      priceModdify.value = Number(plantModier.price)
+
+      
+      
+      
+      btnModifySubmit.addEventListener('click',function(e){
+        e.preventDefault()
+        const modifyIndex = plants.findIndex(plant=>plant.id == id)
+        
+        
+        plants[modifyIndex].name=nameModified.value;
+        plants[modifyIndex].quantity=quantityModify.value
+        plants[modifyIndex].price=priceModdify.value;
+        console.log(nameModified.value,quantityModify.value,priceModdify.value);
+        
+        displayProduct(plants)
+        displayDashbord();
+      
+        let inputs = formModify.querySelectorAll('input');
+        inputs.forEach(input=> input.value="")
+        dialogModifier.close()
+               
+      })
+     
+    }    
+  })    
+}      
+
+
+  
+
+        
+        
+ 
+
+
+
+
+  
+
+
