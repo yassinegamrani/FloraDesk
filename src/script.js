@@ -197,11 +197,31 @@ async function suprimeModifyPlants() {
       console.log(event.target.dataset.id);
       let id = event.target.dataset.id
       let index = plants.findIndex(d=>d.id == id)
-
-      console.log(index);
-      plants.splice(index,1)
-      displayProduct(plants)
-      displayDashbord()
+      Swal.fire({
+        title: "Do you want to delet the changes?",
+        showDenyButton: true,
+        theme: 'dark',
+        showCancelButton: true,
+        confirmButtonText: "ne pas suprimer",
+        denyButtonText: `Suprimer la plant`
+      }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed){
+          Swal.fire({text:"lan plante ne pas suprimer", icon:"info",theme: 'dark'})
+        }
+      
+        else if (result.isDenied) {
+          Swal.fire({
+            text:"suprimer avec succe!",
+            theme: 'dark',
+            icon:"success",
+          });
+          console.log(index);
+          plants.splice(index,1)
+          displayProduct(plants)
+          displayDashbord()
+        }
+      });
       
     }
 
@@ -253,7 +273,7 @@ async function suprimeModifyPlants() {
 
 function categoriesPlants(){
   let plantsCategories = []
-  for (let i = 0;i<plants.length-1;i++){
+  for (let i = 0;i<plants.length;i++){
     if(!plantsCategories.includes(plants[i].category)){
       plantsCategories.push(plants[i].category)
 
@@ -282,6 +302,10 @@ async function filtragePlants(){
       }
     })
     displayProduct(plantsFiltredCategorie)
+    if(event.target.value == "toutCategories"){
+      displayProduct(plants)
+     
+    }
     
 
   })
@@ -292,26 +316,26 @@ async function filtragePlants(){
     
     let serchResult = []
     plants.forEach((plant)=>{
-      if(plant.name.includes(inputFilter))
+      if(plant.name.toLowerCase().includes(inputFilter))
         serchResult.push(plant)
     })
     displayProduct(serchResult)
   })
-
+  
   sortPlants.addEventListener('change',function(event){
     console.log(event.target.value);
     sortByAtoZ(event)
-
+    
     sortByZtoA(event)
     
     sortByCroissant(event)
-
-    sortByDecroissant(event)
-      
-  })
     
+    sortByDecroissant(event)
+    
+  })
   
-
+  
+  
 }
 
 function sortByAtoZ(event){
@@ -326,54 +350,57 @@ function sortByAtoZ(event){
           }
         }
       }
+      displayProduct(plants)
     }
-    displayProduct(plants)
 }
 
 function sortByZtoA(event){
   if(event.target.value == "Nom Z-A"){
       let sort;
-      for(let i =0;i<plants.length;i++){
-        for(let j =0;j<plants.length;j++){
-          if(plants[i].name > plants[j].name){
-            sort = plants[i]
-            plants[i] = plants[j]
-            plants[j] = sort
+      let result = plants
+      for(let i =0;i<result.length;i++){
+        for(let j =0;j<result.length;j++){
+          if(result[i].name > result[j].name){
+            sort = result[i]
+            result[i] = result[j]
+            result[j] = sort
           }
         }
       }
+      displayProduct(result)
   }
-  displayProduct(plants)
 }
 function sortByCroissant(event){
   if(event.target.value == "Prix croissant"){
       let sort;
-      for(let i =0;i<plants.length;i++){
-        for(let j =0;j<plants.length;j++){
-          if(plants[i].price < plants[j].price){
-            sort = plants[i]
-            plants[i] = plants[j]
-            plants[j] = sort
+      let result = plants
+      for(let i =0;i<result.length;i++){
+        for(let j =0;j<result.length;j++){
+          if(result[i].price < result[j].price){
+            sort = result[i]
+            result[i] = result[j]
+            result[j] = sort
           }
         }
       }
-    }
-  displayProduct(plants)
+      displayProduct(result)
+  }
 }
 function sortByDecroissant(event){
   if(event.target.value == "Prix décroissant"){
      let sort;
-     for(let i =0;i<plants.length;i++){
-       for(let j =0;j<plants.length;j++){
-         if(plants[i].price > plants[j].price){
-           sort = plants[i]
-           plants[i] = plants[j]
-           plants[j] = sort
+    let result = plants
+     for(let i =0;i<result.length;i++){
+       for(let j =0;j<result.length;j++){
+         if(result[i].price > result[j].price){
+           sort = result[i]
+           result[i] = result[j]
+           result[j] = sort
          }
        }
      }
+     displayProduct(result)     
    }
-  displayProduct(plants)     
 
 }
         
