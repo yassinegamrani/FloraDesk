@@ -80,7 +80,6 @@ async function displayMeteo(data) {
     wethercondition(data.current.weather_code);
 }
 
-
 function wethercondition(code) {
     if (code === 0 || code === 1) {
         return "Ciel dégagé";
@@ -93,5 +92,7 @@ function wethercondition(code) {
     }
 
     return "Ciel ";
+    
 }
+
 
