@@ -59,3 +59,39 @@ async function getMeteo(latitude, longitude) {
 
     
 }
+
+async function displayMeteo(data) {
+
+    const windSpeed = document.getElementById('windSpeed');
+    const precipitation = document.getElementById('precipitation');
+    const meteoTime = document.getElementById('meteoTime');
+    const temperature = document.getElementById('temperature');
+    const weatherCondition = document.getElementById('weatherCondition')
+
+    windSpeed.textContent = `${data.current.wind_speed_10m} KM/h`;
+
+    precipitation.textContent = `${data.current.precipitation} mm`;
+
+    meteoTime.textContent = data.current.time;
+
+    temperature.textContent = `${data.current.temperature_2m} °C`;
+
+    weatherCondition.textContent =
+    wethercondition(data.current.weather_code);
+}
+
+
+function wethercondition(code) {
+    if (code === 0 || code === 1) {
+        return "Ciel dégagé";
+    } 
+    else if (code === 2 || code === 3) {
+        return "Ciel nuageux";
+    } 
+    else if (code >= 51 && code <= 82) {
+        return "Ciel pluvieux";
+    }
+
+    return "Ciel ";
+}
+
