@@ -1,34 +1,35 @@
-let urlpRroduct = 'data/plants.json'
+let urlpRroduct = "data/plants.json";
 let plants = [];
 
-const plantContainer = document.getElementById('plantContainer')
-const ImageInput = document.getElementById('ImageInput');
-const nameInput = document.getElementById('nameInput');
-const scientificNameInput = document.getElementById('scientificNameInput');
-const categorieInput = document.getElementById('categorieInput');
-const expositionInput = document.getElementById('expositionInput');
-const wateringInput = document.getElementById('wateringInput');
-const quantiteInput = document.getElementById('quantiteInput');
-const priceInput = document.getElementById('priceInput');
+const plantContainer = document.getElementById("plantContainer");
+const ImageInput = document.getElementById("ImageInput");
+const nameInput = document.getElementById("nameInput");
+const scientificNameInput = document.getElementById("scientificNameInput");
+const categorieInput = document.getElementById("categorieInput");
+const expositionInput = document.getElementById("expositionInput");
+const wateringInput = document.getElementById("wateringInput");
+const quantiteInput = document.getElementById("quantiteInput");
+const priceInput = document.getElementById("priceInput");
 
-const labelImage =document.getElementById('labelImage')
-const labelScientificName = document.getElementById('labelScientificName')
-const labelCategorie = document.getElementById('labelCategorie')
-const labelExposition = document.getElementById('labelExposition')
-const labelWatering = document.getElementById('labelWatering')
+const labelImage = document.getElementById("labelImage");
+const labelScientificName = document.getElementById("labelScientificName");
+const labelCategorie = document.getElementById("labelCategorie");
+const labelExposition = document.getElementById("labelExposition");
+const labelWatering = document.getElementById("labelWatering");
+
+const textRegex = /^[a-zA-Z]+$/;
+const numberRegex = /^[0-9]+$/;
+const linkRegex = /^https?:\/\/.+$/;
 
 async function getProduct() {
-  try{
-    let response = await fetch(urlpRroduct)
-    let data = await response.json()
+  try {
+    let response = await fetch(urlpRroduct);
+    let data = await response.json();
     plants = data.plants;
-
-  }catch (error){
-    return "error dans fetchi data",error
+  } catch (error) {
+    return ("error dans fetchi data", error);
   }
-} 
-
-
+}
 
 async function initApp() {
   await getProduct();
@@ -36,47 +37,39 @@ async function initApp() {
   displayProduct(plants);
 
   displayDashbord();
-  
-  filtragePlants()
 
-  getInputsData();
+  filtragePlants();
 
-  suprimeModifyPlants()
-  
+  ajoutPlants();
+
+  suprimeModifyPlants();
 }
-
 
 initApp();
 
-const dialog = document.getElementById('dialog')
-const ajoutPlant = document.getElementById('ajoutPlant')
-ajoutPlant.addEventListener('click', function (event){
-  dialog.showModal()
-  event.preventDefault()
-})
-const sortireDialog = document.getElementById('sortireDialog')
-sortireDialog.addEventListener('click', function(event){
-  dialog.close()
-  event.preventDefault()
-})
-const closeDialogModifier = document.getElementById('closeDialogModifier')
-const dialogModifier= document.getElementById('dialogModifier')
-closeDialogModifier.addEventListener('click',function(){
-  dialogModifier.showModal()
-})
+const dialog = document.getElementById("dialog");
+const ajoutPlant = document.getElementById("ajoutPlant");
+ajoutPlant.addEventListener("click", function (event) {
+  dialog.showModal();
+  event.preventDefault();
+});
+const sortireDialog = document.getElementById("sortireDialog");
+sortireDialog.addEventListener("click", function (event) {
+  dialog.close();
+  event.preventDefault();
+});
+const closeDialogModifier = document.getElementById("closeDialogModifier");
+const dialogModifier = document.getElementById("dialogModifier");
+closeDialogModifier.addEventListener("click", function () {
+  dialogModifier.showModal();
+});
 
-
-const productContainer = document.getElementById('productContainer')
+const productContainer = document.getElementById("productContainer");
 async function displayProduct(datas) {
-  
-  
-  
-  productContainer.innerHTML =''
-  
-  
-  datas.forEach((product)=>{
-    
-    productContainer.innerHTML+=`<article class=" border-2 border-black rounded-[12px] bg-[#16251C] text-[#E8F0E9] border border-[#24382B] hover:border-[#3F5E49]">
+  productContainer.innerHTML = "";
+
+  datas.forEach((product) => {
+    productContainer.innerHTML += `<article class=" border-2 border-black rounded-[12px] bg-[#16251C] text-[#E8F0E9] border border-[#24382B] hover:border-[#3F5E49]">
             <img src="${product.image}" alt="${product.name}" class="w-[100%] h-[230px] rounded-[12px]" />
             <div>
               <div class="flex justify-between">
@@ -117,298 +110,275 @@ async function displayProduct(datas) {
               </div>
               <br>
             </div>
-          </article>`
-  })
-  
-  
-
+          </article>`;
+  });
 }
-
-
 
 async function displayDashbord() {
-  const quantityPlants = document.getElementById('quantityPlants')
-  const productTotale = document.getElementById('productTotale')
-  const categorieLength = document.getElementById('categorieLength')
-  let prixTotal = 0
-  let quantityTotal = 0
-  
-  plants.forEach((product)=>{
-    prixTotal+=Number(product.quantity)*Number(product.price)
-    quantityTotal+=Number(product.quantity)
-  })
-  quantityPlants.textContent=`${quantityTotal} Unit`
-  productTotale.textContent=`${prixTotal.toFixed(2)} DH`
-  categorieLength.textContent=`${plants.length} de categories`
+  const quantityPlants = document.getElementById("quantityPlants");
+  const productTotale = document.getElementById("productTotale");
+  const categorieLength = document.getElementById("categorieLength");
+  let prixTotal = 0;
+  let quantityTotal = 0;
+
+  plants.forEach((product) => {
+    prixTotal += Number(product.quantity) * Number(product.price);
+    quantityTotal += Number(product.quantity);
+  });
+  quantityPlants.textContent = `${quantityTotal} Unit`;
+  productTotale.textContent = `${prixTotal.toFixed(2)} DH`;
+  categorieLength.textContent = `${plants.length} de categories`;
 }
 
-
-
-async function getInputsData(){
-  const formReservation = document.getElementById('formReservation');
-  const sentReservationBtn = document.getElementById('sentReservationBtn')
-  sentReservationBtn.addEventListener('click', function(event){
-    event.preventDefault()
+async function ajoutPlants() {
+  const formReservation = document.getElementById("formReservation");
+  const sentReservationBtn = document.getElementById("sentReservationBtn");
+  sentReservationBtn.addEventListener("click", function (event) {
+    event.preventDefault();
     const formData = new FormData(formReservation);
     console.log(formData);
-    
+
     const obj = Object.fromEntries(formData.entries());
     console.log(obj);
-    
-    let idOfObjet = `plt-${Date.now()}`
-    obj.id=idOfObjet
+
+    let idOfObjet = `plt-${Date.now()}`;
+    obj.id = idOfObjet;
     console.log(obj);
-    if (obj.name && obj.category && obj.exposition && obj.image && obj.watering && obj.scientificName && obj.quantity && obj.price){
+    if (
+      obj.name &&
+      obj.category &&
+      obj.exposition &&
+      obj.image &&
+      obj.watering &&
+      obj.scientificName &&
+      obj.quantity &&
+      obj.price &&
+      textRegex.test(obj.name) &&
+      numberRegex.test(obj.quantity) &&
+      linkRegex.test(obj.image)
+    ) {
       plants.push(obj);
       console.log(plants);
-      
-      displayDashbord()
-      displayProduct(plants)
-      formReservation.reset()
-          dialog.close();
-          Swal.fire({
-            
-            icon: "success",
-            title: "Your work has been saved",
-            showConfirmButton: false,
-            timer: 1500,
-            theme: 'dark'
-          });
-      
-    }else{
+
+      displayDashbord();
+      displayProduct(plants);
+      formReservation.reset();
       dialog.close();
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "il y a des champs vide dans la reservation",
-          theme: 'dark'
-        })
+      Swal.fire({
+        icon: "success",
+        title: "Your work has been saved",
+        showConfirmButton: false,
+        timer: 1500,
+        theme: "dark",
+      });
+    } else {
+      dialog.close();
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "il y a des champs vide dans la reservation",
+        theme: "dark",
+      });
     }
-  })
-  
+  });
 }
 
-
 async function suprimeModifyPlants() {
-  const suprimerPlant = document.getElementById('suprimerPlant')
+  const suprimerPlant = document.getElementById("suprimerPlant");
   // const plantContainer = document.getElementById('plantContainer')
-  productContainer.addEventListener('click',function(event){
-    if (event.target.classList.contains('suprimerPlant')){
+  productContainer.addEventListener("click", function (event) {
+    if (event.target.classList.contains("suprimerPlant")) {
       console.log(event.target.dataset.id);
-      let id = event.target.dataset.id
-      let index = plants.findIndex(d=>d.id == id)
+      let id = event.target.dataset.id;
+      let index = plants.findIndex((d) => d.id == id);
       Swal.fire({
         title: "Do you want to delet the changes?",
         showDenyButton: true,
-        theme: 'dark',
+        theme: "dark",
         showCancelButton: true,
         confirmButtonText: "ne pas suprimer",
-        denyButtonText: `Suprimer la plant`
+        denyButtonText: `Suprimer la plant`,
       }).then((result) => {
         /* Read more about isConfirmed, isDenied below */
-        if (result.isConfirmed){
-          Swal.fire({text:"lan plante ne pas suprimer", icon:"info",theme: 'dark'})
-        }
-      
-        else if (result.isDenied) {
+        if (result.isConfirmed) {
           Swal.fire({
-            text:"suprimer avec succe!",
-            theme: 'dark',
-            icon:"success",
+            text: "lan plante ne pas suprimer",
+            icon: "info",
+            theme: "dark",
+          });
+        } else if (result.isDenied) {
+          Swal.fire({
+            text: "suprimer avec succe!",
+            theme: "dark",
+            icon: "success",
           });
           console.log(index);
-          plants.splice(index,1)
-          displayProduct(plants)
-          displayDashbord()
+          plants.splice(index, 1);
+          displayProduct(plants);
+          displayDashbord();
         }
       });
-      
     }
 
-    const dialogModifier = document.getElementById('dialogModifier')
-    if (event.target.classList.contains('modierPlant')){
-      dialogModifier.showModal()
-      closeDialogModifier.addEventListener('click',function(){
-        dialogModifier.close()  
-        let inputs = formModify.querySelectorAll('input');
-        inputs.forEach(input=> input.value="")
-        dialogModifier.close()     
-      })
+    const dialogModifier = document.getElementById("dialogModifier");
+    if (event.target.classList.contains("modierPlant")) {
+      dialogModifier.showModal();
+      closeDialogModifier.addEventListener("click", function () {
+        dialogModifier.close();
+        let inputs = formModify.querySelectorAll("input");
+        inputs.forEach((input) => (input.value = ""));
+        dialogModifier.close();
+      });
       console.log(event.target.dataset.id);
-      let id = event.target.dataset.id
+      let id = event.target.dataset.id;
 
-      const plantModier = plants.find(plant=>plant.id == id)
-      console.log(plantModier)
+      const plantModier = plants.find((plant) => plant.id == id);
+      console.log(plantModier);
 
-      nameModified.value = plantModier.name
-      quantityModify.value = Number(plantModier.quantity)
-      priceModdify.value = Number(plantModier.price)
+      nameModified.value = plantModier.name;
+      quantityModify.value = Number(plantModier.quantity);
+      priceModdify.value = Number(plantModier.price);
 
-      
-      
-      
-      btnModifySubmit.addEventListener('click',function(e){
-        e.preventDefault()
-        const modifyIndex = plants.findIndex(plant=>plant.id == id)
-        
-        
-        plants[modifyIndex].name=nameModified.value;
-        plants[modifyIndex].quantity=quantityModify.value
-        plants[modifyIndex].price=priceModdify.value;
-        console.log(nameModified.value,quantityModify.value,priceModdify.value);
-        
-        displayProduct(plants)
+      btnModifySubmit.addEventListener("click", function (e) {
+        e.preventDefault();
+        const modifyIndex = plants.findIndex((plant) => plant.id == id);
+
+        plants[modifyIndex].name = nameModified.value;
+        plants[modifyIndex].quantity = quantityModify.value;
+        plants[modifyIndex].price = priceModdify.value;
+        console.log(
+          nameModified.value,
+          quantityModify.value,
+          priceModdify.value,
+        );
+
+        displayProduct(plants);
         displayDashbord();
-      
-        let inputs = formModify.querySelectorAll('input');
-        inputs.forEach(input=> input.value="")
-        dialogModifier.close()
-               
-      })
-     
-    }    
-  })    
-}      
 
-
-function categoriesPlants(){
-  let plantsCategories = []
-  for (let i = 0;i<plants.length;i++){
-    if(!plantsCategories.includes(plants[i].category)){
-      plantsCategories.push(plants[i].category)
-
+        let inputs = formModify.querySelectorAll("input");
+        inputs.forEach((input) => (input.value = ""));
+        dialogModifier.close();
+      });
     }
-    
-  }
-  return plantsCategories
+  });
 }
 
-
-async function filtragePlants(){
-  
-  let categories = categoriesPlants()
-  categories.forEach((categorie)=>{
-    categorieOptions.innerHTML+=`<option id="OptionSelected" value="${categorie}">${categorie}</option>`
-  })
-
-
-  categorieOptions.addEventListener('change',function(event){
-    console.log(event.target.value);
-    let optionSelect = event.target.value
-    let plantsFiltredCategorie = []
-    plants.forEach((plant)=>{
-      if(plant.category == optionSelect){
-        plantsFiltredCategorie.push(plant)
-      }
-    })
-    displayProduct(plantsFiltredCategorie)
-    if(event.target.value == "toutCategories"){
-      displayProduct(plants)
-     
+function categoriesPlants() {
+  let plantsCategories = [];
+  for (let i = 0; i < plants.length; i++) {
+    if (!plantsCategories.includes(plants[i].category)) {
+      plantsCategories.push(plants[i].category);
     }
-    
+  }
+  return plantsCategories;
+}
 
-  })
+async function filtragePlants() {
+  let categories = categoriesPlants();
+  categories.forEach((categorie) => {
+    categorieOptions.innerHTML += `<option id="OptionSelected" value="${categorie}">${categorie}</option>`;
+  });
 
-  serchInput.addEventListener('input',function(){
-    let inputFilter = serchInput.value.toLowerCase()
+  categorieOptions.addEventListener("change", function (event) {
+    console.log(event.target.value);
+    let optionSelect = event.target.value;
+    let plantsFiltredCategorie = [];
+    plants.forEach((plant) => {
+      if (plant.category == optionSelect) {
+        plantsFiltredCategorie.push(plant);
+      }
+    });
+    displayProduct(plantsFiltredCategorie);
+    if (event.target.value == "toutCategories") {
+      displayProduct(plants);
+    }
+  });
+
+  serchInput.addEventListener("input", function () {
+    let inputFilter = serchInput.value.toLowerCase();
     console.log(inputFilter);
-    
-    let serchResult = []
-    plants.forEach((plant)=>{
-      if(plant.name.toLowerCase().includes(inputFilter))
-        serchResult.push(plant)
-    })
-    displayProduct(serchResult)
-  })
-  
-  sortPlants.addEventListener('change',function(event){
+
+    let serchResult = [];
+    plants.forEach((plant) => {
+      if (plant.name.toLowerCase().includes(inputFilter))
+        serchResult.push(plant);
+    });
+    displayProduct(serchResult);
+  });
+
+  sortPlants.addEventListener("change", function (event) {
     console.log(event.target.value);
-    sortByAtoZ(event)
-    
-    sortByZtoA(event)
-    
-    sortByCroissant(event)
-    
-    sortByDecroissant(event)
-    
-  })
-  
-  
-  
+    sortByAtoZ(event);
+
+    sortByZtoA(event);
+
+    sortByCroissant(event);
+
+    sortByDecroissant(event);
+  });
 }
 
-function sortByAtoZ(event){
-  if(event.target.value == "Nom A-Z"){
-      let sort;
-      for(let i =0;i<plants.length;i++){
-        for(let j =0;j<plants.length;j++){
-          if(plants[i].name < plants[j].name){
-            sort = plants[i]
-            plants[i] = plants[j]
-            plants[j] = sort
-          }
+function sortByAtoZ(event) {
+  if (event.target.value == "Nom A-Z") {
+    let sort;
+    for (let i = 0; i < plants.length; i++) {
+      for (let j = 0; j < plants.length; j++) {
+        if (plants[i].name < plants[j].name) {
+          sort = plants[i];
+          plants[i] = plants[j];
+          plants[j] = sort;
         }
       }
-      displayProduct(plants)
     }
-}
-
-function sortByZtoA(event){
-  if(event.target.value == "Nom Z-A"){
-      let sort;
-      let result = plants
-      for(let i =0;i<result.length;i++){
-        for(let j =0;j<result.length;j++){
-          if(result[i].name > result[j].name){
-            sort = result[i]
-            result[i] = result[j]
-            result[j] = sort
-          }
-        }
-      }
-      displayProduct(result)
+    displayProduct(plants);
   }
 }
-function sortByCroissant(event){
-  if(event.target.value == "Prix croissant"){
-      let sort;
-      let result = plants
-      for(let i =0;i<result.length;i++){
-        for(let j =0;j<result.length;j++){
-          if(result[i].price < result[j].price){
-            sort = result[i]
-            result[i] = result[j]
-            result[j] = sort
-          }
+
+function sortByZtoA(event) {
+  if (event.target.value == "Nom Z-A") {
+    let sort;
+    let result = plants;
+    for (let i = 0; i < result.length; i++) {
+      for (let j = 0; j < result.length; j++) {
+        if (result[i].name > result[j].name) {
+          sort = result[i];
+          result[i] = result[j];
+          result[j] = sort;
         }
       }
-      displayProduct(result)
+    }
+    displayProduct(result);
   }
 }
-function sortByDecroissant(event){
-  if(event.target.value == "Prix décroissant"){
-     let sort;
-    let result = plants
-     for(let i =0;i<result.length;i++){
-       for(let j =0;j<result.length;j++){
-         if(result[i].price > result[j].price){
-           sort = result[i]
-           result[i] = result[j]
-           result[j] = sort
-         }
-       }
-     }
-     displayProduct(result)     
-   }
-
+function sortByCroissant(event) {
+  if (event.target.value == "Prix croissant") {
+    let sort;
+    let result = plants;
+    for (let i = 0; i < result.length; i++) {
+      for (let j = 0; j < result.length; j++) {
+        if (result[i].price < result[j].price) {
+          sort = result[i];
+          result[i] = result[j];
+          result[j] = sort;
+        }
+      }
+    }
+    displayProduct(result);
+  }
 }
-        
- 
-
-
-
-
-  
-
-
+function sortByDecroissant(event) {
+  if (event.target.value == "Prix décroissant") {
+    let sort;
+    let result = plants;
+    for (let i = 0; i < result.length; i++) {
+      for (let j = 0; j < result.length; j++) {
+        if (result[i].price > result[j].price) {
+          sort = result[i];
+          result[i] = result[j];
+          result[j] = sort;
+        }
+      }
+    }
+    displayProduct(result);
+  }
+}
