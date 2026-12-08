@@ -1,11 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="bg-[#0F1A14]">
+    <header class="flex justify-between items-center p-4 border rounded-full w-[100%] bg-[#0B1410] flex-col md:flex-row ">
+      <h1 class="text-2xl font-bold text-lime-300"><i class="fa-brands fa-xing "></i>FloraDesk</h1>
+      <nav class="flex gap-6 text-white">
+        <a href="#" class="underline ">01 Inventaire</a>
+        <a href="#metioSection">02 Météo</a>
+        <a href="#productContainer">03 plants</a>
+      </nav>
+
+      <button id="ajoutPlant" class="bg-lime-400 text-black px-5 py-3 rounded-full hover:bg-lime-300">
+        + Ajouter une plante
+      </button>
+    </header>
+    <br>
+    <main class="pl-[5%] pr-[5%] ">
+      <div class="bg-lime-400 w-[90%] py-10 rounded-[200px_32px_200px_32px] ">
+        <h2 class="ml-[18%] text-3xl font-bold md:ml-[50px]">Bonjour, équipe FloraDesk</h2>
+        <p class="ml-[16%] text-gray-700 md:ml-[50px]">Voici un aperçu de votre pépinière aujourd’hui.</p>
+      </div>
+      <section id="dashbordSection" class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6 text-[#E8F0E9] ">
+        <article class="bg-[#16251C] p-6 rounded-xl flex gap-5 border border-[#24382B]">
+          <div>
+            <i class="fa-solid fa-cube text-2xl text-green-700 mt-4"></i>
+          </div>
+          <div>
+            <p class=" mt-3 ">Références</p>
+            <h4 id="categorieLength" class="text-2xl font-bold">0</h4>
+          </div>
+        </article>
+        <article class="bg-[#16251C] p-6 rounded-xl flex gap-5 border border-[#24382B]">
+          <div>
+            <i class="fa-solid fa-layer-group text-2xl text-green-700 mt-4"></i>
+          </div>
+          <div>
+            <p class=" mt-3 ">Quantité totale</p>
+            <h4 id="quantityPlants" class="text-2xl font-bold">0 unit</h4>
+          </div>
+        </article>
+        <article class="bg-[#16251C] p-6 rounded-xl flex gap-5 border border-[#24382B]">
+          <div>
+            <i class="fa-solid fa-wallet text-2xl text-green-700 mt-4"></i>
+          </div>
+          <div>
+            <p class=" mt-3 ">Valeur du stock</p>
+            <h4 id="productTotale" class="text-2xl font-bold text-lime-300 font-bold">0 DH</h4>
+          </div>
+        </article>
+      </section>
+
+      <section id="metioSection" class="bg-[#16251C] rounded-[15px] text-[#E8F0E9] border border-[#24382B] md:flex flex-col">
+        <div class="flex flex-col items-center md:flex-row  justify-around  ">
+          <div class="bg-[#16251C] p-6 rounded-xl flex gap-5">
+            <i class="fa-solid fa-cloud mt-4 text-2xl text-green-700"></i>
+            <div>
+              <p>Conditions du jour</p>
+              <h3 id="weatherCondition" class="font-bold text-2xl">--</h3>
+              <p id="meteoTime" class="text-sm text-gray-400">--:--</p>
+            </div>
+          </div>
+          <div class="mt-5 ">
+
+            <input type="text" id="inputMeteo" placeholder="Entrer une ville valide..." class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] pl-[10px]" >
+
+            <button id="meteoButton" type="button" class="bg-green-600 text-white px-4 py-2 rounded-lg ">Confirmer</button>
+
+          </div>
+        </div>
+        <br>
+        <hr>
+        <br>
+        <div class="flex flex-col gap-5 md:flex-row items-center justify-around">
+          <div class="flex gap-4">
+            <div>
+                <i class="fa-solid fa-temperature-half mt-5 text-2xl text-green-700"></i>
+            </div>
+            <div>
+                <p>Température</p>
+                <h4 id="temperature" class="font-bold text-2xl">-- °C</h4>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div>
+              <i class="fa-solid fa-wind mt-5 text-2xl text-green-700"></i>
+            </div>
+            <div>
+              <p>Vent</p>
+              <h4 id="windSpeed" class="font-bold text-2xl">-- KM/h</h4>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div>
+              <i class="fa-solid fa-cloud-rain mt-5 text-2xl text-green-700"></i>
+            </div>
+            <div>
+              <p>Précipitations</p>
+              <h4 id="precipitation" class="font-bold text-2xl">-- mm</h4>
+            </div>
+          </div>
+        </div>
+        <br>
+      </section>
+      <br>
+      <br>
+      <section id="searchSection" >
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-around bg-[#16251C] p-10 rounded-[12px] border border-[#24382B]">
+          <div class="flex flex-col">
+            <label  class="text-[#8FA596]">Search Par Name :</label>
+            <input id="serchInput" placeholder="Recherch par Nom"  class=" bg-[#0F1A14] text-[#E8F0E9] px-3 py-2 " >
+          </div>
+          <div class="flex flex-col">
+            <label  class="text-[#8FA596]">CATÉGORIE :</label>
+            <select id="categorieOptions" class="bg-[#0F1A14] text-[#E8F0E9] border border-[#24382B] rounded-lg px-3 py-2">
+              <option value="toutCategories">Tout categories</option>
+              <!-- <option value="">categorie 1</option>
+              <option value="">categorie 2</option>
+              <option value="">categorie 3</option>
+              <option value="">categorie 4</option> -->
+            </select>
+          </div>
+          <div class="flex flex-col">
+            <label  class="text-[#8FA596]">TRIER PAR :</label>
+            <select id="sortPlants" class="bg-[#0F1A14] text-[#E8F0E9] border border-[#24382B] rounded-lg px-3 py-2">
+              <option value="defaut">Par defaut</option>
+              <option value="Nom A-Z">Nom A-Z</option>
+              <option value="Nom Z-A">Nom Z-A</option>
+              <option value="Prix croissant">Prix croissant</option>
+              <option value="Prix décroissant">Prix décroissant</option>
+              
+            </select>
+          </div>
+          
+        </div>
+        <br>
+        <dialog id="dialog" class="backdrop:backdrop-blur-sm backdrop:bg-black/50 w-[60%] rounded-[12px] bg-[#1C2E23] border border-[#3F5E49]">
+          <form id="formReservation" class="flex flex-col w-[100%] pl-[2%]">
+            <div class="flex gap-[70%]">
+              <h2 class="font-bold underline  text-3xl text-lime-300">ajouter un produit</h2>
+              <button  id="sortireDialog" type="button" class="border-2 p-4 mt-3 bg-green-700 rounded-[12px] ml-[-200px]" >Sortire</button>
+            </div>
+            <br>
+            <label id="labelImage" for="Image" class="font-bold text-[#8FA596]">Image</label>
+            <input id="ImageInput" name="image" type="url"  placeholder="Link De Image" required class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9]  " />
+
+            <label  for="name" class="font-bold text-[#8FA596]">Name</label>
+            <input id="nameInput" name="name" type="text" required placeholder="Name De Produit" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+
+            <label id="labelScientificName" for="scientificName" class="font-bold text-[#8FA596]">Scientific Name</label>
+            <input id="scientificNameInput" name="scientificName" type="text" required placeholder="scientific Name" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+
+            <label id="labelCategorie" for="categorie" class="font-bold text-[#8FA596]">Categorie</label>
+            <input id="categorieInput" name="category" type="text" required placeholder="Categorie" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+            
+            <label id="labelExposition" for="exposition" class="font-bold text-[#8FA596]">Exposition</label>
+            <input id="expositionInput" name="exposition" type="text" required placeholder="exposition" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+            
+            <label id="labelWatering" for="watering" class="font-bold text-[#8FA596]">Watering</label>
+            <input id="wateringInput" name="watering" type="text" required placeholder="Name De Produit" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+            
+            <label for="quantite" class="font-bold text-[#8FA596]">Quantite</label>
+            <input id="quantiteInput" name="quantity" type="number" required placeholder="quantite" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+            
+            <label for="price" class="font-bold text-[#8FA596]">Price</label>
+            <input id="priceInput" name="price" type="number" required placeholder="price" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9] " />
+            <br>            
+            <div class="ml-[70%] flex gap-5 mb-[10px]">
+              <button id="sentReservationBtn" type="submit"  class="border-2 p-6 w-[100%]  bg-lime-400 text-black rounded-[12px]">Send</button>
+              <button id="modifierReservationBtn" type="submit"  class="hidden border-2 p-6 w-[100%]  bg-lime-400 text-black rounded-[12px]">Modifier</button>
+              
+            </div>
+          </form>
+        </dialog>
+        <section id="productContainer" class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] md:grid-cols-3 md:gap-4">
+
+          <!-- <article class=" border-2 border-black rounded-[12px]">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/069/715/156/small/lush-green-tree-serene-landscape-image-2023-photo.jpg" alt="" class="w-3/10 h-auto rounded-[12px]" />
+            <div>
+              <div class="flex justify-between">
+                <div>
+                  <h2>Menthe Verte</h2>
+                  <p>Mentha spicata</p>
+                </div>
+                <span>Aromatique</span>
+              </div>
+  
+              <dl>
+                <div class="flex justify-around">
+                  <div>
+                    <dt>Exposition</dt>
+                    <dd>Mi-ombre</dd>
+                  </div>
+                  <div>
+                    <dt>Arrosage</dt>
+                    <dd>Fréquent</dd>
+                  </div>
+                </div>
+                <br>
+                <div class="flex justify-around">
+                  <div >
+                    <dt>Quantité</dt>
+                    <dd>46 unités</dd>
+                  </div>
+                  <div>
+                    <dt>Prix unitaire</dt>
+                    <dd>15 DH</dd>
+                  </div>
+                </div>
+              </dl>
+              <br>
+              <div class="flex justify-around ">
+                <button type="button" class="bg-orange-500">Modifier</button>
+                <button type="button" class="bg-red-500">Suprimer</button>
+              </div>
+            </div>
+          </article>
+
+          <article class=" border-2 border-black">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/069/715/156/small/lush-green-tree-serene-landscape-image-2023-photo.jpg" alt="" class="w-3/10 h-auto" />
+            <div>
+              <div class="flex justify-between">
+                <div>
+                  <h2>Menthe Verte</h2>
+                  <p>Mentha spicata</p>
+                </div>
+                <span>Aromatique</span>
+              </div>
+  
+              <dl>
+                <div class="flex justify-around">
+                  <div>
+                    <dt>Exposition</dt>
+                    <dd>Mi-ombre</dd>
+                  </div>
+                  <div>
+                    <dt>Arrosage</dt>
+                    <dd>Fréquent</dd>
+                  </div>
+                </div>
+                <br>
+                <div class="flex justify-around">
+                  <div >
+                    <dt>Quantité</dt>
+                    <dd>46 unités</dd>
+                  </div>
+                  <div>
+                    <dt>Prix unitaire</dt>
+                    <dd>15 DH</dd>
+                  </div>
+                </div>
+              </dl>
+              <br>
+              <div class="flex justify-around ">
+                <button type="button" class="bg-orange-500">Modifier</button>
+                <button type="button" class="bg-red-500">Suprimer</button>
+              </div>
+            </div>
+          </article>
+          <article class=" border-2 border-black">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/069/715/156/small/lush-green-tree-serene-landscape-image-2023-photo.jpg" alt="" class="w-3/10 h-auto" />
+            <div>
+              <div class="flex justify-between">
+                <div>
+                  <h2>Menthe Verte</h2>
+                  <p>Mentha spicata</p>
+                </div>
+                <span>Aromatique</span>
+              </div>
+  
+              <dl>
+                <div class="flex justify-around">
+                  <div>
+                    <dt>Exposition</dt>
+                    <dd>Mi-ombre</dd>
+                  </div>
+                  <div>
+                    <dt>Arrosage</dt>
+                    <dd>Fréquent</dd>
+                  </div>
+                </div>
+                <br>
+                <div class="flex justify-around">
+                  <div >
+                    <dt>Quantité</dt>
+                    <dd>46 unités</dd>
+                  </div>
+                  <div>
+                    <dt>Prix unitaire</dt>
+                    <dd>15 DH</dd>
+                  </div>
+                </div>
+              </dl>
+              <br>
+              <div class="flex justify-around">
+                <button type="button" class="bg-orange-500">Modifier</button>
+                <button type="button" class="bg-red-500">Suprimer</button>
+              </div>
+            </div>
+          </article>
+          <article class=" border-2 border-black">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/069/715/156/small/lush-green-tree-serene-landscape-image-2023-photo.jpg" alt="" class="w-3/10 h-auto" />
+            <div>
+              <div class="flex justify-between">
+                <div>
+                  <h2>Menthe Verte</h2>
+                  <p>Mentha spicata</p>
+                </div>
+                <span>Aromatique</span>
+              </div>
+  
+              <dl>
+                <div class="flex justify-around">
+                  <div>
+                    <dt>Exposition</dt>
+                    <dd>Mi-ombre</dd>
+                  </div>
+                  <div>
+                    <dt>Arrosage</dt>
+                    <dd>Fréquent</dd>
+                  </div>
+                </div>
+                <br>
+                <div class="flex justify-around">
+                  <div >
+                    <dt>Quantité</dt>
+                    <dd>46 unités</dd>
+                  </div>
+                  <div>
+                    <dt>Prix unitaire</dt>
+                    <dd>15 DH</dd>
+                  </div>
+                </div>
+              </dl>
+              <br>
+              <div class="flex justify-around ">
+                <button type="button" class="bg-orange-500">Modifier</button>
+                <button type="button" class="bg-red-500">Suprimer</button>
+              </div>
+            </div>
+          </article> -->
+        </section>
+      </section>
+      <dialog id="dialogModifier" class=" backdrop:backdrop-blur-sm backdrop:bg-black/50 w-[60%] rounded-[12px] bg-[#1C2E23] border border-[#3F5E49]" >
+        <form class="items-center flex flex-col w-[100%] pl-[2%] gap-[15px]" id="formModify">
+            <label class="font-bold text-[#8FA596]">
+                Name :
+                <input id="nameModified"  type="text" name="name" required placeholder="Enter text" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9]  ">
+            </label>
+            <label class="font-bold text-[#8FA596]">
+                Quantitie :
+                <input type="number" id="quantityModify" name="quantity" required placeholder="quantity" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9]  ">
+            </label>
+            <label class="font-bold text-[#8FA596]">
+                price :
+                <input id="priceModdify" type="number" name="price" required placeholder="prix" class="border-2 border-black h-[50px] rounded-[12px] bg-[#0F1A14] border-[#24382B] text-[#E8F0E9]  ">
+            </label>
+            <button type="click" id="btnModifySubmit" class="border-2 p-6 w-[100%]  bg-lime-400 text-black rounded-[12px]">Submit</button>
+            <button type="button" id="closeDialogModifier" class="border-2 p-6 w-[100%]  bg-lime-400 text-black rounded-[12px]">Cancel</button>
+        </form>
+    </dialog>
+    </main>
+    <script src="src/meteo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="src/script.js"></script>
+  </body>
 </html>
