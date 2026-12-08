@@ -334,10 +334,7 @@ async function filtragePlants() {
   });
 
   sortPlants.addEventListener("change", function (event) {
-    if (event.target.value === "defaut"){
-      console.log(event.target.value);
-      displayProduct(plants)
-    }
+    sortDefault(event)
     sortByAtoZ(event);
 
     sortByZtoA(event);
@@ -346,6 +343,13 @@ async function filtragePlants() {
 
     sortByDecroissant(event);
   });
+}
+async function sortDefault(event){
+  if (event.target.value === "defaut"){
+      console.log(event.target.value);
+      const plantsDefault = await getProduct()
+      displayProduct(plantsDefault)
+    }
 }
 
 function sortByAtoZ(event) {
