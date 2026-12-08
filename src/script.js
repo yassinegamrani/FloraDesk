@@ -19,17 +19,23 @@ const labelExposition = document.getElementById("labelExposition");
 const labelWatering = document.getElementById("labelWatering");
 
 const textRegex = /^[a-zA-Z]+$/;
-const numberRegex = /^[0-9]+$/;
+const numberRegex = /^[0-9]+(\.[0-9]+)?$/;
 const linkRegex = /^https?:\/\/.+$/;
 
 async function getProduct() {
   try {
     let response = await fetch(urlpRroduct);
     let data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Erreur HTTP");
+    }
     plants = data.plants;
     return plants
+
   } catch (error) {
-    return ("error dans fetchi data", error);
+    console.log("error dans fetchi data", error)
+    
   }
 }
 
@@ -85,7 +91,7 @@ async function displayProduct(datas) {
           en Stock  !
        </p>`
     }}
-    productContainer.innerHTML += `<article class=" border-2 border-black rounded-[12px] bg-[#16251C] text-[#E8F0E9] border border-[#24382B] hover:border-[#3F5E49]">
+    productContainer.innerHTML += `<article class=" border-2  rounded-[12px] bg-[#16251C] text-[#E8F0E9] border border-[#24382B] hover:border-[#3F5E49]">
             <img src="${product.image}" alt="${product.name}" class="w-[100%] h-[230px] rounded-[12px]" />
             <div>
               <div class="flex justify-between">
@@ -172,9 +178,14 @@ async function ajoutPlants() {
       obj.price &&
       textRegex.test(obj.name) &&
       numberRegex.test(obj.quantity) &&
-      linkRegex.test(obj.image)
+      linkRegex.test(obj.image)&&
+      numberRegex.test(obj.price)&&
+      textRegex.test(obj.watering)&&
+      textRegex.test(obj.exposition)&&
+      textRegex.test(obj.category)
+
     ) {
-      plants.push(obj);
+      plants.unshift(obj);
       console.log(plants);
 
       displayDashbord();
@@ -193,7 +204,7 @@ async function ajoutPlants() {
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: "il y a des champs vide dans la reservation",
+        text: "il y a des champs vide ou invalid dans l'ajoute d'une plant ",
         theme: "dark",
       });
     }
@@ -213,7 +224,7 @@ async function suprimeModifyPlants() {
       currentPlantId = event.target.dataset.id;
       let index = plants.findIndex((d) => d.id == currentPlantId);
       Swal.fire({
-        title: "Do you want to delet the changes?",
+        title: "tu veux supprimer cette plante?",
         showDenyButton: true,
         theme: "dark",
         showCancelButton: true,
@@ -334,9 +345,16 @@ async function filtragePlants() {
   });
 
   sortPlants.addEventListener("change", function (event) {
-    sortDefault(event)
+     
+    
+    if (event.target.value === "defaut"){
+      console.log(event.target.value);
+      displayProduct(plants)
+      console.log(plants);
+      
+    }
     sortByAtoZ(event);
-
+    
     sortByZtoA(event);
 
     sortByCroissant(event);
@@ -344,34 +362,31 @@ async function filtragePlants() {
     sortByDecroissant(event);
   });
 }
-async function sortDefault(event){
-  if (event.target.value === "defaut"){
-      console.log(event.target.value);
-      const plantsDefault = await getProduct()
-      displayProduct(plantsDefault)
-    }
+function sortDefault(event){
+  
 }
 
 function sortByAtoZ(event) {
   if (event.target.value == "Nom A-Z") {
+    let result = [...plants]
     let sort;
-    for (let i = 0; i < plants.length; i++) {
-      for (let j = 0; j < plants.length; j++) {
-        if (plants[i].name < plants[j].name) {
-          sort = plants[i];
-          plants[i] = plants[j];
-          plants[j] = sort;
+    for (let i = 0; i < result.length; i++) {
+      for (let j = 0; j < result.length; j++) {
+        if (result[i].name < result[j].name) {
+          sort = result[i];
+          result[i] = result[j];
+          result[j] = sort;
         }
       }
     }
-    displayProduct(plants);
+    displayProduct(result);
   }
 }
 
 function sortByZtoA(event) {
   if (event.target.value == "Nom Z-A") {
     let sort;
-    let result = plants;
+    let result = [...plants];
     for (let i = 0; i < result.length; i++) {
       for (let j = 0; j < result.length; j++) {
         if (result[i].name > result[j].name) {
@@ -387,7 +402,7 @@ function sortByZtoA(event) {
 function sortByCroissant(event) {
   if (event.target.value == "Prix croissant") {
     let sort;
-    let result = plants;
+    let result = [...plants];
     for (let i = 0; i < result.length; i++) {
       for (let j = 0; j < result.length; j++) {
         if (result[i].price < result[j].price) {
@@ -403,7 +418,7 @@ function sortByCroissant(event) {
 function sortByDecroissant(event) {
   if (event.target.value == "Prix décroissant") {
     let sort;
-    let result = plants;
+    let result = [...plants];
     for (let i = 0; i < result.length; i++) {
       for (let j = 0; j < result.length; j++) {
         if (result[i].price > result[j].price) {
