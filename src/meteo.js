@@ -36,22 +36,32 @@ meteoButton.addEventListener('click', async function(){
     let url = `https://geocoding-api.open-meteo.com/v1/search?name=${inputMeteo.value}&count=1`
     let latitudeAndLongitude = await getCity(url)
     // console.log(latitudeAndLongitude);
-    
+    if (!latitudeAndLongitude) {
+        weatherCondition.classList.add('text-red-600')
+        weatherCondition.textContent = "Ville introuvable";
+        return;
+    }
     getMeteo(latitudeAndLongitude.latitude, latitudeAndLongitude.longitude)
     
 })
-
+const weatherCondition = document.getElementById('weatherCondition')
 async function getMeteo(latitude, longitude) {
     let url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,precipitation,weather_code,relative_humidity_2m,cloud_cover,wind_speed_10m`;
     try{
         const response = await fetch(url)
+        if (!response.ok) {
+            throw new Error("Erreur API");
+        }
+
         const data = await response.json()
         console.log(data);
+        
+
         displayMeteo(data)
         
 
-    }catch{
-        console.log('yassine');
+    }catch(error){
+        console.log(error);
         
 
 
@@ -75,6 +85,7 @@ async function displayMeteo(data) {
     meteoTime.textContent = data.current.time;
 
     temperature.textContent = `${data.current.temperature_2m} °C`;
+    weatherCondition.classList.remove('text-red-600')
 
     weatherCondition.textContent =
     wethercondition(data.current.weather_code);
@@ -91,7 +102,7 @@ function wethercondition(code) {
         return "Ciel pluvieux";
     }
 
-    return "Ciel ";
+    return "Couvert";
     
 }
 
