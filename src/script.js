@@ -11,6 +11,7 @@ const wateringInput = document.getElementById("wateringInput");
 const quantiteInput = document.getElementById("quantiteInput");
 const priceInput = document.getElementById("priceInput");
 
+
 const labelImage = document.getElementById("labelImage");
 const labelScientificName = document.getElementById("labelScientificName");
 const labelCategorie = document.getElementById("labelCategorie");
@@ -26,6 +27,7 @@ async function getProduct() {
     let response = await fetch(urlpRroduct);
     let data = await response.json();
     plants = data.plants;
+    return plants
   } catch (error) {
     return ("error dans fetchi data", error);
   }
@@ -67,42 +69,57 @@ closeDialogModifier.addEventListener("click", function () {
 const productContainer = document.getElementById("productContainer");
 async function displayProduct(datas) {
   productContainer.innerHTML = "";
-
+  let stockMessage = "";
+  
+  
   datas.forEach((product) => {
+    if (Number(product.quantity) < 5) {
+      stockMessage = `
+        <p class="text-red-900 font-bold bg-red-300 rounded-full p-2">
+          Stock critique !
+       </p>`
+    }
+    else { {
+      stockMessage = `
+        <p class="text-green-900 font-bold bg-green-300 rounded-full p-2">
+          en Stock  !
+       </p>`
+    }}
     productContainer.innerHTML += `<article class=" border-2 border-black rounded-[12px] bg-[#16251C] text-[#E8F0E9] border border-[#24382B] hover:border-[#3F5E49]">
             <img src="${product.image}" alt="${product.name}" class="w-[100%] h-[230px] rounded-[12px]" />
             <div>
               <div class="flex justify-between">
                 <div>
-                  <h2>${product.name}</h2>
-                  <p>${product.scientificName}</p>
+                  <h2 class="text-xl font-bold text-white">${product.name}</h2>
+                  <p class="text-sm text-gray-400 italic mt-1">${product.scientificName}</p>
                 </div>
-                <span>${product.category}</span>
+                <span class="text-sm bg-green-500/20 text-green-300 px-3 py-1 mt-5 rounded-full">${product.category}</span>
               </div>
   
-              <dl>
+              <div>
                 <div class="flex justify-around">
                   <div>
-                    <dt>Exposition</dt>
-                    <dd>${product.exposition}</dd>
+                    <p >Exposition</p>
+                    <p class="text-base font-semibold text-gray-200">${product.exposition}</p>
                   </div>
                   <div>
-                    <dt>Arrosage</dt>
-                    <dd>${product.watering}</dd>
+                    <p>Arrosage</p>
+                    <p class="text-base font-semibold text-gray-200">${product.watering}</p>
                   </div>
                 </div>
                 <br>
                 <div class="flex justify-around">
                   <div >
-                    <dt>Quantité</dt>
-                    <dd>${product.quantity}</dd>
+                    <p>Quantité</p>
+                    <p class="text-lg font-bold text-white">${product.quantity}</p>
+                    ${stockMessage}
                   </div>
                   <div>
-                    <dt>Prix unitaire</dt>
-                    <dd>${product.price} DH</dd>
+                    <p>Prix unitaire</p>
+                    <p class="text-lg font-bold text-green-400">${product.price} DH</p>
                   </div>
                 </div>
-              </dl>
+              </div>
               <br>
               <div class="flex justify-around ">
                 <button id="modierPlant" type="button" data-id="${product.id}"  class="modierPlant bg-lime-400/10 text-lime-300 border border-lime-400 rounded-lg px-4 py-2">Modifier</button>
@@ -136,7 +153,7 @@ async function ajoutPlants() {
   sentReservationBtn.addEventListener("click", function (event) {
     event.preventDefault();
     const formData = new FormData(formReservation);
-    console.log(formData);
+    // console.log(formData);
 
     const obj = Object.fromEntries(formData.entries());
     console.log(obj);
@@ -183,14 +200,18 @@ async function ajoutPlants() {
   });
 }
 
+
+
+let currentPlantId = null
 async function suprimeModifyPlants() {
   const suprimerPlant = document.getElementById("suprimerPlant");
   // const plantContainer = document.getElementById('plantContainer')
+  
   productContainer.addEventListener("click", function (event) {
     if (event.target.classList.contains("suprimerPlant")) {
       console.log(event.target.dataset.id);
-      let id = event.target.dataset.id;
-      let index = plants.findIndex((d) => d.id == id);
+      currentPlantId = event.target.dataset.id;
+      let index = plants.findIndex((d) => d.id == currentPlantId);
       Swal.fire({
         title: "Do you want to delet the changes?",
         showDenyButton: true,
@@ -230,18 +251,23 @@ async function suprimeModifyPlants() {
         dialogModifier.close();
       });
       console.log(event.target.dataset.id);
-      let id = event.target.dataset.id;
+      currentPlantId = event.target.dataset.id;
 
-      const plantModier = plants.find((plant) => plant.id == id);
+      const plantModier = plants.find((plant) => plant.id == currentPlantId);
       console.log(plantModier);
 
       nameModified.value = plantModier.name;
       quantityModify.value = Number(plantModier.quantity);
       priceModdify.value = Number(plantModier.price);
 
+      
       btnModifySubmit.addEventListener("click", function (e) {
         e.preventDefault();
-        const modifyIndex = plants.findIndex((plant) => plant.id == id);
+        let modifyIndex = plants.findIndex((plant) => plant.id == currentPlantId);
+        
+        if (modifyIndex === -1){
+          return
+        } 
 
         plants[modifyIndex].name = nameModified.value;
         plants[modifyIndex].quantity = quantityModify.value;
@@ -258,6 +284,7 @@ async function suprimeModifyPlants() {
         let inputs = formModify.querySelectorAll("input");
         inputs.forEach((input) => (input.value = ""));
         dialogModifier.close();
+        currentPlantId = null
       });
     }
   });
@@ -307,7 +334,10 @@ async function filtragePlants() {
   });
 
   sortPlants.addEventListener("change", function (event) {
-    console.log(event.target.value);
+    if (event.target.value === "defaut"){
+      console.log(event.target.value);
+      displayProduct(plants)
+    }
     sortByAtoZ(event);
 
     sortByZtoA(event);
